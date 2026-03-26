@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pčelinjak</title>
+
+<link rel="manifest" href="manifest.json">
+
+<style>
+body {
+    font-family: Arial;
+    background: #111;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+button {
+    padding: 15px;
+    font-size: 18px;
+    margin: 10px;
+    border-radius: 10px;
+}
+input {
+    padding: 10px;
+    font-size: 18px;
+    margin: 5px;
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>🐝 Pčelinjak</h1>
+
+<input id="kosnica" placeholder="Broj košnice"><br>
+<input id="ulice" placeholder="Broj ulica"><br>
+
+<button onclick="sacuvaj()">Sačuvaj</button>
+
+<h2>Zapisi:</h2>
+<div id="lista"></div>
+
+<script>
+function sacuvaj() {
+    let k = document.getElementById("kosnica").value;
+    let u = document.getElementById("ulice").value;
+
+    let zapis = "Košnica: " + k + " | Ulice: " + u;
+
+    let lista = JSON.parse(localStorage.getItem("pcelinjak") || "[]");
+    lista.push(zapis);
+    localStorage.setItem("pcelinjak", JSON.stringify(lista));
+
+    prikazi();
+}
+
+function prikazi() {
+    let lista = JSON.parse(localStorage.getItem("pcelinjak") || "[]");
+    let html = "";
+
+    lista.forEach(z => {
+        html += "<p>" + z + "</p>";
+    });
+
+    document.getElementById("lista").innerHTML = html;
+}
+
+prikazi();
+</
